@@ -1,0 +1,604 @@
+header {
+    max-width: 100%;
+    min-height: 100vh;
+    background-image: url(image/mainvisual.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.logo {
+    width: 120px;
+}
+.header-inner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+}
+.header-inner.scrolled {
+    background-color: rgba(0, 0, 0, 0.8);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    padding-left: 40px;
+}
+.menu a {
+    text-decoration: none;
+    color: white;
+}
+.menu a:hover {
+    opacity: 0.7;
+}
+.reserve {
+    background-color: #d6a84f;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 20px 50px;
+    border-radius: 0;
+    display: inline-block;
+    margin-right: 40px;
+
+}
+.reserve:hover {
+    background-color: white;
+    color:#d6a84f;
+}
+nav{
+    display: block;
+}
+.mainvisual h1 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-align: center;
+    letter-spacing: 0.1em;
+}
+
+/*ハンバーガーメニュー*/
+.toggle_btn {
+    display: none;
+    width: 30px;
+    height: 50px;
+    position: absolute;
+    top: 0;
+    right: 20px; /*基準*/
+/*   0.5秒かけて変化させる */
+    transition: all 0.5s;
+    cursor: pointer;
+  
+}
+/*
+ハンバーガーメニューの線の設定（メニューが閉じている時）
+*/
+.toggle_btn span {
+  /* spanはインライン要素のため */
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: white;
+  transition: all 0.5s;
+  position: absolute; /*対象*/
+}
+/*
+1本目の線の位置を設定
+*/
+.toggle_btn span:nth-child(1) {
+  top: 36%;
+}
+/*
+2本目の線の位置を設定
+*/
+.toggle_btn span:nth-child(2) {
+  top: 50%;
+}
+.toggle_btn span:nth-child(3) {
+  top: 64%;
+}
+/*
+1本目の線を-45度回転
+transformで線のど真ん中の点を中心に動く
+*/
+.open .toggle_btn span:nth-child(1) {
+  transform: rotate(-45deg);
+  top: 50%;
+}
+
+/*2本目の線を45度回転*/
+.open .toggle_btn span:nth-child(2){
+   transform: rotate(45deg);  
+}
+
+/* 3本目 */
+.open .toggle_btn span:nth-child(3) {
+  transform: rotate(45deg) ;
+  top: 50%;
+}
+/* ２本目と３本目を重ねる
+３本の線がtop:50%となったため１本にかさなる*/
+
+/*共通部分*/
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.tittle {
+    text-align: center;
+    margin:50px 0;
+}
+.room,
+.food {
+    margin-top: 120px;
+    margin-bottom: 300px;
+}
+.sp-br{
+    display: none;
+}
+
+/*ニュース*/
+.news {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin:50px 0;
+}
+.news h1 {
+    padding-right: 50px;
+}
+.news a {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    color: black;
+}
+.news ul {
+    border-left: 2px solid black;
+}
+.news ul li {
+    list-style: none;
+    margin-bottom: 10px;
+    padding-left:60px;
+}
+
+/*コンセプト*/
+.concept {
+    background-image: url(image/image.fire.jpg);
+    background-size: cover;
+    background-position: center;
+    height: 500px;
+    width: 100%;
+    position: relative;
+}
+.concept::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+.concept-tittle {
+    text-shadow: 2px 2px 10px rgb(255, 255, 255);
+    position: absolute;
+    top: 32%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+.concept-text {
+    text-shadow: 2px 2px 10px rgb(255, 255, 255);
+    position: absolute;
+    top: 67%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+.concept-tittle h1,
+.concept-tittle p,
+.concept-text p {
+    color: white;
+    text-align: center;
+}
+
+
+/*部屋*/
+.roommain-img {
+    background-image: url(image/imgae.roommain.jpg);
+    position: relative;
+}
+.fixed-bg {
+    height: 300px;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+}
+.room-contents {
+    display: flex;
+}
+.room-text {
+    width: calc(100%/3);
+    position: relative;
+    overflow: hidden;
+}
+.room-text img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+.room-text h2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 28px;
+    opacity: 0;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    background-color: rgba(165, 161, 48, 0.5);
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+.room-text img:hover {
+    transform: scale(1.1);
+}
+.room-text:hover h2 {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+/*お食事*/
+.foodmain-img {
+    background-image: url(image/image.foodmain.jpg);
+    position: relative;
+}
+.food-contents {
+    display: flex;
+    align-items: center;
+}
+.food-contents img {
+    width: 50%;
+    padding: 20px 0px;
+}
+.food-text {
+    text-align: center;
+    margin-left: 40px;
+}
+
+/*アクセス*/
+.accessmain-img {
+    background-image: url(image/image.accessmain.jpg);
+    position: relative;
+}
+.access-text img {
+    width: 100px;
+}
+.access-contents {
+    display: flex;
+    padding-left: 50px;
+}
+.access-text {
+    display: flex;
+    width: 50%;
+    margin-bottom: 100px;
+}
+
+
+/*お問い合わせ*/
+.contact-text {
+    text-align: center;
+    margin-bottom: 100px;
+}
+.contact-text a {
+    text-decoration: none;
+    background-color: #d6a84f;
+    color: white;
+    display: inline-block;
+    border: 1px solid;
+    padding: 15px 48px;
+    margin-top:40px;
+}
+.contact a:hover {
+    opacity: 0.6;
+}
+
+/*ギャラリー*/
+.gallery{
+    margin-bottom: 100px;
+}
+.gallery-tittle{
+    margin-bottom: 50px;
+}
+.gallery-img {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 20px;
+    height: 50vh;
+}
+.gallery-area-img {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+}
+.gallery img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: slideAnime 27s ease infinite;
+}
+/* grid-areaの指定 */
+.gallery-img .gallery-area-img:nth-child(1) {
+    grid-area: 1/1/2/2;
+}
+
+.gallery-img .gallery-area-img:nth-child(2) {
+    grid-area: 2/1/3/2;
+}
+
+.gallery-img .gallery-area-img:nth-child(3) {
+    grid-area: 1/2/2/3;
+}
+
+.gallery-img .gallery-area-img:nth-child(4) {
+    grid-area: 2/2/3/3;
+}
+
+.gallery-img .gallery-area-img:nth-child(5) {
+    grid-area: 1/3/3/5;
+}
+
+.gallery-img .gallery-area-img:nth-child(6) {
+    grid-area: 1/5/2/6;
+}
+
+.gallery-img .gallery-area-img:nth-child(7) {
+    grid-area: 2/5/3/6;
+}
+
+.gallery-img .gallery-area-img:nth-child(8) {
+    grid-area: 1/6/2/7;
+}
+
+.gallery-img .gallery-area-img:nth-child(9) {
+    grid-area: 2/6/3/7;
+}
+
+/* アニメーションを遅らせる */
+.gallery-img:not(:first-child) {
+    display: none;
+}
+
+.gallery-area-img img:nth-of-type(1) {
+    animation-delay: 0s
+}
+
+.gallery-area-img img:nth-of-type(2) {
+    animation-delay: 3.3s
+}
+
+.gallery-area-img img:nth-of-type(3) {
+    animation-delay: 6.6s
+}
+
+.gallery-area-img img:nth-of-type(4) {
+    animation-delay: 9.9s
+}
+
+.gallery-area-img img:nth-of-type(5) {
+    animation-delay: 13.32s
+}
+
+.gallery-area-img img:nth-of-type(6) {
+    animation-delay: 16.6s
+}
+
+.gallery-area-img img:nth-of-type(7) {
+    animation-delay: 19.9s
+}
+
+.gallery-area-img img:nth-of-type(8) {
+    animation-delay: 23.3s
+}
+
+.gallery-area-img img:nth-of-type(9) {
+    animation-delay: 26.6s
+}
+
+@keyframes slideAnime {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  30% { opacity: 1; }
+  40% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/*フッター*/
+footer {
+    background-image: url(image/footer-img.jpg);
+    z-index: 1;
+    background-size: cover;
+}
+.footer {
+    display: flex;
+    color: white;
+    justify-content: space-between;
+}
+.footer-logo img {
+    width: 180px;
+    z-index: 2;
+    position: relative;
+}
+.footer-logo p {
+    color: white;
+    font-size: medium;
+    position: absolute;
+    transform: translate(-5%,-150%);
+}
+.footer-right {
+    margin-top: 40px;
+}
+.footer-right ul {
+    display: flex;
+    list-style: none;
+    padding-bottom:20px;
+}
+.footer-right li {
+    padding-right: 30px;
+}
+.footer-right a {
+    text-decoration: none;
+    color: white;
+}
+.footer-right p {
+    text-align: center;
+    font-size: medium;
+    padding-right:20px;
+}
+footer p {
+    color: white;
+    text-align: center;
+    padding-bottom: 10px;
+    font-size: small;
+}
+
+/*レスポンシブ*/
+@media(max-width:768px){
+    .toggle_btn{
+        display: block;
+    }
+    nav{
+        display: none;
+    }
+    .reserve{
+        display: none;
+    }
+    .header-inner{
+        padding:0;
+    }
+    .logo{
+        object-position: 50% -18px;
+        width:85px;
+    }
+    
+
+    /*mainvisual*/
+    .mainvisual h1{
+        font-size: large;
+    }
+    /*共通部分*/
+    .container{
+        width:100%;
+        margin:0;
+    }
+    .sp-br{
+        display: inline;
+    }
+    /*ニュース*/
+    .news{
+        flex-direction: column;
+        text-align: left;
+    }
+    .news h1{
+        text-align: left;
+    }
+    .news ul{
+        border-left:none;
+    }
+    .news a{
+        flex-direction: column;
+    }
+
+    /*コンセプト*/
+    .concept-text br{
+        display: none;
+    }
+
+    /*お部屋*/
+    .room-contents{
+        flex-direction: column;
+    }
+    .room-text{
+        width:100%;
+        height:500px;
+    }
+
+    /*お食事*/
+    .food-contents{
+        flex-direction: column;
+    }
+    .food-contents img{
+        width:100%;
+    }
+
+    /*アクセス*/
+    .access-contents{
+        flex-direction: column;
+        margin-bottom:100px;
+        padding-left: 0px;
+        margin-top: 20px;
+    }
+    .access-text{
+        width:100%;
+        margin-bottom:20px;
+    }
+
+    /*ギャラリー*/
+    .gallery-img{
+        display: flex;
+        overflow-x: scroll;
+        scroll-snap-type: x mandatory;
+    }
+    .gallery-img img{
+        width:100%;
+    }
+    .gallery-area-img{
+        flex-shrink: 0;
+    }
+
+    /*フッター*/
+    .footer{
+        flex-direction: column;
+    }
+    .footer-right {
+        margin-top: 0px;
+    }
+    .footer-right ul{
+        justify-content: center;
+    }
+    .footer-right p{
+        padding-right: 20px;
+    }
+    
+    .footer-logo img{
+        display: block;
+        margin:0 auto;
+    }
+    .footer-logo p {
+        text-align: center;
+        position: static;
+        transform: translate(0,-150%);
+    }
+    footer p{
+        padding-top:20px;
+    }
+}
